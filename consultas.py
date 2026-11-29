@@ -41,20 +41,20 @@ def listar_todos():
         cursor.close()
         conn.close()
 
-
 def consultar_individual():
     """
-    Permite localizar um ou mais agendamentos específicos por ID exato
-    ou por trecho do nome do cliente (busca parcial com LIKE).
+        Permite localizar um ou mais agendamentos específicos por ID exato
+        ou por trecho do nome do cliente (busca parcial com LIKE).
     """
     print("\n--- BUSCAR AGENDAMENTO ---")
     print("1 - Buscar por ID")
     print("2 - Buscar por nome do cliente")
-    print("0 - Voltar ao menu principal")  # Exibe a opção 0 para retornar ao menu na tela de busca
-    if opcao == "0":  # Verifica se o usuário escolheu voltar ao menu principal
-        return  # Encerra a consulta sem abrir conexão com o banco
-
+    print("0 - Voltar ao menu principal")
     opcao = input("Escolha uma opção: ").strip()
+
+    if opcao == "0":
+        print("Voltando ao menu principal...")
+        return
 
     conn = conectar()
     if not conn:
@@ -62,13 +62,11 @@ def consultar_individual():
 
     try:
         cursor = conn.cursor(dictionary=True)
-
         if opcao == "1":
             id_busca = ler_id_valido("Digite o ID do agendamento: ")
             cursor.execute("SELECT * FROM agendamentos WHERE id = %s", (id_busca,))
         elif opcao == "2":
             nome_busca = ler_texto_obrigatorio("Digite parte do nome do cliente: ")
-            # Os curingas % permitem encontrar nomes que contenham o termo digitado
             cursor.execute("SELECT * FROM agendamentos WHERE cliente_nome LIKE %s", (f"%{nome_busca}%",))
         else:
             print("Opção de busca inválida.")
@@ -88,5 +86,6 @@ def consultar_individual():
     except Error as erro:
         print(f"\nErro na consulta: {erro}")
     finally:
-        cursor.close()
+        if "cursor" in locals():
+            cursor.close()
         conn.close()
