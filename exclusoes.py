@@ -63,7 +63,7 @@ def excluir_agendamento():
         print(f"\nAgendamento localizado: {registro['cliente_nome']} | {registro['servico']} | {registro['data_horario']}")
         confirmacao = input("Tem certeza que deseja excluir este registro? (Sim/Não): ").strip().upper()
 
-        if confirmacao == "S","sim","Sim","SIM":
+        if confirmacao in ["S", "SIM"]:
             cursor.execute("DELETE FROM agendamentos WHERE id = %s", (id_agendamento,))
             conn.commit()
             print("Agendamento excluído permanentemente.")
