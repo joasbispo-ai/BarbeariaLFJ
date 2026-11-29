@@ -32,7 +32,7 @@ RESUMO DE COMO ESTE ARQUIVO FUNCIONA:
 
 from mysql.connector import Error
 from conexao import conectar
-from validacoes import ler_texto_obrigatorio, ler_valor_monetario
+from validacoes import ler_id_valido, ler_texto_obrigatorio, ler_valor_monetario
 
 
 def atualizar_agendamento():
@@ -42,7 +42,7 @@ def atualizar_agendamento():
     """
     print("\n--- ATUALIZAR AGENDAMENTO ---")
 
-   while True:  # Repete até receber um ID válido ou 0 para voltar
+    while True:  # Repete até receber um ID válido ou 0 para voltar
        
         entrada_id = input("Informe o ID do agendamento (ou 0 para voltar): ").strip()  # Lê o ID ou 0 e remove espaços
       
